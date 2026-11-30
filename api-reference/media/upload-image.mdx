@@ -15,11 +15,11 @@ Send the image as `multipart/form-data`. The image is publicly readable at the r
 </Note>
 
 <ParamField body="image" type="file" required>
-  The image file: PNG, JPG, or GIF, at most 2 MB. Both the file content and the file name extension must match one of these types. The file name must not contain `#`, `?`, or control characters.
+  The image file: PNG, JPG, or GIF, at most 2 MB. Both the file content and the file name extension must match one of these types. The file name is at most 255 bytes in UTF-8 and must not contain `#`, `?`, or control characters.
 </ParamField>
 
 <ParamField body="path" type="string" required>
-  Target folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\`, `#`, `?`, or control characters.
+  Target folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8.
 </ParamField>
 
 <RequestExample>

@@ -11,11 +11,11 @@ Creates a folder inside an existing folder. When a folder with the same name was
 </Note>
 
 <ParamField body="name" type="string" required>
-  Folder name, at most 255 characters. It must not contain `/`, `\`, `#`, `?`, or control characters, and must not be `.` or `..`.
+  Folder name, at most 255 bytes in UTF-8 (a letter with diacritics takes 2 bytes). It must not contain `/`, `\`, `#`, `?`, or control characters, and must not be `.` or `..`.
 </ParamField>
 
 <ParamField body="path" type="string" required>
-  Parent folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\`, `#`, `?`, or control characters.
+  Parent folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8.
 </ParamField>
 
 <RequestExample>

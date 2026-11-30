@@ -25,10 +25,10 @@ Deletes up to 100 images or folders in one request. Deleting a folder deletes ev
       `file` for an image, `folder` for a folder.
     </ParamField>
     <ParamField body="name" type="string" required>
-      Name of the image or folder.
+      Name of the image or folder, at most 255 bytes in UTF-8.
     </ParamField>
     <ParamField body="path" type="string" required>
-      Folder that holds the item. Starts and ends with `/`. Folder names in it must not contain `\`, `#`, `?`, or control characters.
+      Folder that holds the item. Starts and ends with `/`. Folder names in it must not contain `\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8.
     </ParamField>
   </Expandable>
 </ParamField>

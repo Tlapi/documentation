@@ -3014,7 +3014,7 @@
             "name": "path",
             "in": "query",
             "required": true,
-            "description": "Folder to list. Starts and ends with `/`, for example `/` for the root or `/banners/` for a subfolder. Folder names in it must not contain `\\`, `#`, `?`, or control characters.",
+            "description": "Folder to list. Starts and ends with `/`, for example `/` for the root or `/banners/` for a subfolder. Folder names in it must not contain `\\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8.",
             "schema": {
               "type": "string"
             }
@@ -3154,11 +3154,11 @@
                   },
                   "name": {
                     "type": "string",
-                    "description": "Name of the image or folder."
+                    "description": "Name of the image or folder, at most 255 bytes in UTF-8."
                   },
                   "path": {
                     "type": "string",
-                    "description": "Folder that holds the item. Starts and ends with `/`. Folder names in it must not contain `\\`, `#`, `?`, or control characters."
+                    "description": "Folder that holds the item. Starts and ends with `/`. Folder names in it must not contain `\\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8."
                   }
                 },
                 "required": [
@@ -3288,11 +3288,11 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Folder name, at most 255 characters. It must not contain `/`, `\\`, `#`, `?`, or control characters, and must not be `.` or `..`."
+                    "description": "Folder name, at most 255 bytes in UTF-8 (a letter with diacritics takes 2 bytes). It must not contain `/`, `\\`, `#`, `?`, or control characters, and must not be `.` or `..`."
                   },
                   "path": {
                     "type": "string",
-                    "description": "Parent folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\\`, `#`, `?`, or control characters."
+                    "description": "Parent folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8."
                   }
                 },
                 "required": [
@@ -3403,11 +3403,11 @@
                 "properties": {
                   "image": {
                     "type": "string",
-                    "description": "The image file: PNG, JPG, or GIF, at most 2 MB. Both the file content and the file name extension must match one of these types. The file name must not contain `#`, `?`, or control characters."
+                    "description": "The image file: PNG, JPG, or GIF, at most 2 MB. Both the file content and the file name extension must match one of these types. The file name is at most 255 bytes in UTF-8 and must not contain `#`, `?`, or control characters."
                   },
                   "path": {
                     "type": "string",
-                    "description": "Target folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\\`, `#`, `?`, or control characters."
+                    "description": "Target folder. Starts and ends with `/`, for example `/` or `/banners/`. Folder names in it must not contain `\\`, `#`, `?`, or control characters. The whole path is at most 760 bytes in UTF-8."
                   }
                 },
                 "required": [
