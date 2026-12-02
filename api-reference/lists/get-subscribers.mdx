@@ -17,7 +17,7 @@ description: 'Retrieve a paginated list of subscribers from a specific list.'
 </ParamField>
 
 <ParamField query="per_page" type="integer" default="20">
-  Number of subscribers per page, up to 5000. We recommend keeping this at a lower number (e.g. 4000) depending on the amount of data each subscriber has.
+  Number of subscribers per page, from `1` to `5000`. A value outside this range returns a `422` error. We recommend keeping this at a lower number (e.g. 4000) depending on the amount of data each subscriber has.
 </ParamField>
 
 <Note>
@@ -74,6 +74,14 @@ curl_close($ch);
   ],
   "per_page": 20,
   "total": 2
+}
+```
+
+```json 422
+{
+  "errors": {
+    "per_page": ["The per page may not be greater than 5000."]
+  }
 }
 ```
 </ResponseExample>
