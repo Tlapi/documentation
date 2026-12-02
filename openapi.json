@@ -4114,7 +4114,7 @@
             "name": "per_page",
             "in": "query",
             "required": false,
-            "description": "Number of subscribers per page, from `1` to `5000`. A value outside this range returns a `422` error. We recommend keeping this at a lower number (e.g. 4000) depending on the amount of data each subscriber has.",
+            "description": "Number of subscribers per page, up to 5000. A higher value is treated as `5000`. A value that is not a whole number or is lower than `1` returns a `422` error. We recommend keeping this at a lower number (e.g. 4000) depending on the amount of data each subscriber has.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -4251,7 +4251,7 @@
                 "example": {
                   "errors": {
                     "per_page": [
-                      "The per page may not be greater than 5000."
+                      "The per page must be at least 1."
                     ]
                   }
                 }
