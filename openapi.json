@@ -4114,7 +4114,7 @@
             "name": "per_page",
             "in": "query",
             "required": false,
-            "description": "Number of subscribers per page, up to 5000. We recommend keeping this at a lower number (e.g. 4000) depending on the amount of data each subscriber has.",
+            "description": "Number of subscribers per page, up to 5000. A higher value is treated as `5000`. A value that is not a whole number or is lower than `1` returns a `422` error. We recommend keeping this at a lower number (e.g. 4000) depending on the amount of data each subscriber has.",
             "schema": {
               "type": "integer",
               "default": 20
@@ -4224,6 +4224,36 @@
                   ],
                   "per_page": 20,
                   "total": 2
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "per_page": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "errors": {
+                    "per_page": [
+                      "The per page must be at least 1."
+                    ]
+                  }
                 }
               }
             }
