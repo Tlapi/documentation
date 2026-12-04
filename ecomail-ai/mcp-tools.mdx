@@ -17,11 +17,23 @@ Most tools only read data. The tools below create or change something, so your A
 - **Invalid changes are refused.** A step type or property that does not exist, an ID of a template, list or automation that does not exist, or a connection that would create a loop is rejected and nothing is saved.
 - **Segment updates apply immediately.** A changed segment affects every campaign and automation step that uses it, including running automations.
 
+## One-call reports
+
+Four tools return in one call what otherwise takes a chain of calls. They are meant for requests that evaluate or compare several things at once.
+
+| Tool | Replaces a chain of |
+| --- | --- |
+| `account-overview-tool` | `account-info-tool`, `contact-list-list-tool`, `shop-list-tool`, `sending-domain-list-tool`, `campaign-list-tool` and `automation-list-tool` |
+| `automation-report-tool` | `automation-list-tool` and one `automation-stats-tool` call per automation |
+| `campaign-report-tool` | `campaign-detail-tool`, `template-detail-tool`, `campaign-link-stats-tool` and `campaign-products-tool` for each campaign |
+| `subscriber-360-tool` | `subscriber-detail-tool`, `subscriber-email-log-tool`, `subscriber-transactions-tool`, `subscriber-automation-log-tool` and `subscriber-events-tool` for each subscriber |
+
 ## Account
 
 | Tool | Description |
 | --- | --- |
 | `account-info-tool` | Returns the current authenticated user's account name. |
+| `account-overview-tool` | Get an overview of the account in one call — plan, the largest lists with their active subscriber counts, e-shops, sending domains, the 5 latest sent campaigns with key statistics and the running automations. A section your role cannot access is left out and named in `not_permitted`. |
 
 ## Automations
 
@@ -34,6 +46,7 @@ Most tools only read data. The tools below create or change something, so your A
 | `automation-detail-tool` | Get detailed information about a specific automation, including name, list, status, entry settings and its triggers. |
 | `automation-link-stats-tool` | Get click statistics for individual links in an automation — each tracked URL with total and unique clicks. |
 | `automation-list-tool` | List all automations (pipelines) with optional filtering by active/inactive status. |
+| `automation-report-tool` | Get the statistics of several automations in one call — the running automations (the 20 with the most sent emails), or up to 20 automations you choose. With `include_steps` and up to 5 automations it adds the triggers and every step with its own statistics. Metrics that are 0 are left out. |
 | `automation-stats-tool` | Get statistics for an automation — triggered count, sent, opens, clicks, bounces, unsubscribes, conversions and more. Optionally grouped by action nodes. |
 | `automation-trigger-tool` | Trigger an automation for a specific subscriber by email address. |
 
@@ -60,6 +73,7 @@ Most tools only read data. The tools below create or change something, so your A
 | `campaign-link-stats-tool` | Get click statistics for individual links in a campaign. Returns each tracked URL with its click count, ordered by most clicked. |
 | `campaign-list-tool` | List campaigns with optional filtering by status, title or send date range (`sent_from` / `sent_to`), sorted by campaign columns or performance metrics. Each campaign carries a `stats` block — `detail=brief` (default) for rates and key counts, `detail=full` for every raw count. |
 | `campaign-products-tool` | See which products customers bought after a campaign, with quantity, revenue and number of orders per product. |
+| `campaign-report-tool` | Get a full report of 1 to 5 campaigns in one call — everything `campaign-detail-tool` returns, the 10 most clicked links, the 5 products with the highest revenue since the send and a short summary of the email content (preheader, headings, first paragraph and button labels). |
 | `campaign-update-tool` | Edit an existing draft campaign in place — subject, name, sender, recipients or template. |
 
 ## Contact Lists
@@ -123,6 +137,7 @@ Most tools only read data. The tools below create or change something, so your A
 | Tool | Description |
 | --- | --- |
 | `search-subscriber-tool` | Search for subscribers by email, name or other query. Supports filtering by contact list and subscriber status. |
+| `subscriber-360-tool` | Get the full picture of 1 to 10 subscribers in one call — profile, tags and list memberships, plus the latest emails, orders, automation steps and web events, each with its total count. |
 | `subscriber-automation-log-tool` | Retrieve the automation log (pipeline history) for a subscriber — all automation events, triggers and actions. |
 | `subscriber-detail-tool` | Get detailed information about a subscriber by email, including personal data, tags, list memberships and last activity. |
 | `subscriber-email-log-tool` | Retrieve the email log (campaign history) for a subscriber — sent emails, opens, clicks, bounces and unsubscribes. |
