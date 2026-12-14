@@ -321,6 +321,233 @@
         }
       }
     },
+    "/pipelines/{id}/definition": {
+      "put": {
+        "operationId": "automationsReplaceDefinition",
+        "summary": "Replace automation definition",
+        "description": "Replace the graph of an existing stopped automation with a new definition.",
+        "tags": [
+          "Automations"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Automation ID.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "definition": {
+                    "type": "array",
+                    "description": "The trigger nodes of the new automation graph, in the format the application exports. Each trigger has `trigger_id`, `type`, `properties`, and `next`. Each action has `id`, `type`, `properties`, and `next`. A node ID contains only letters, digits, `-`, and `_`. If you omit it, the endpoint generates one. `next` lists the nodes that follow the node. An item is either a whole node or the ID of a node defined elsewhere in the definition. For `check` and `split`, `next` is an object keyed by output instead of a list: `yes` and `no` for `check`, the branch IDs for `split`. For `mail`, `next` is a list or an object with `default` and `quarantine_skip`. The endpoint ignores every other body field, such as `name`, `list_id`, or `multicast`.",
+                    "items": {}
+                  }
+                },
+                "required": [
+                  "definition"
+                ]
+              },
+              "example": {
+                "definition": [
+                  {
+                    "trigger_id": "trig000002",
+                    "type": "welcome",
+                    "properties": {},
+                    "next": [
+                      {
+                        "id": "mail000002",
+                        "type": "mail",
+                        "properties": {
+                          "name": "Welcome",
+                          "template": 10,
+                          "subject": "Welcome aboard",
+                          "senderName": "Shop",
+                          "senderMail": "info@example.com"
+                        },
+                        "next": [
+                          {
+                            "id": "end0000002",
+                            "type": "end",
+                            "properties": {},
+                            "next": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "triggers_count": {
+                      "type": "integer"
+                    },
+                    "actions_count": {
+                      "type": "integer"
+                    },
+                    "edit_url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "id": 123,
+                  "status": "stopped",
+                  "triggers_count": 1,
+                  "actions_count": 2,
+                  "edit_url": "https://youraccount.ecomailapp.cz/automation/123/edit"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Not Found!"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Another change of this automation is in progress. Try again later."
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "The request body must not exceed 1048576 bytes."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "list_id": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "errors": {
+                    "list_id": [
+                      "The contact list does not exist in the account."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Too Many Attempts."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "The definition was not fully replaced. Send the same request again."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/pipelines/{id}/actions": {
       "get": {
         "operationId": "automationsGetActions",
