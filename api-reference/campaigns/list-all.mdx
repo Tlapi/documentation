@@ -11,7 +11,17 @@ description: 'Returns all campaigns with pagination and filtering.'
 - `2` — Sending
 - `3` — Sent
 - `4` — Errored
+- `5` — Sending (locked)
+- `6` — Preparing (locked)
 - `7` — Scheduled
+- `8` — Evaluating A/B test
+- `9` — Calculating STO (send-time optimization)
+- `10` — Merge-tags error (invalid merge tags in the content)
+- `11` — Denied (blocked by account approval, not sent)
+- `12` — Sending domain blocked
+- `13` — Attachment not found
+- `14` — Subject contains invalid content
+- `15` — A/B test cancelled
 </Note>
 
 Each campaign carries a `smart_delivery` field with its smart delivery settings, in the same format as [Get campaign detail](/api-reference/campaigns/get-detail).
